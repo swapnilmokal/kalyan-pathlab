@@ -575,9 +575,9 @@
     } catch (_) {}
     try {
       const r = JSON.parse(localStorage.getItem(RESUME_KEY) || "null");
-      if (r && Date.now() - r.t < 30 * 60 * 1000 && ["tests", "payment", "reviews", "contact", "booking"].includes(r.s)) {
+      if (r && Date.now() - r.t < 6 * 3600 * 1000 && ["tests", "payment", "reviews", "contact", "booking"].includes(r.s)) {
         if (r.s === "booking" && selectedTests.length === 0) return;
-        showSection(r.s, true, true);
+        showSection(r.s, true, true); window.__kpResumed = true;
         if (r.s === "payment" && /^[0-9]{10}$/.test(phoneNow())) document.getElementById("statusCheckBtn").click();
       }
     } catch (_) {}

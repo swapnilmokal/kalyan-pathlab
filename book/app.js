@@ -570,7 +570,7 @@ document.getElementById("bookingForm").addEventListener("submit", (e) => {
   const total = totals.total;
 
   bookingSubmitting = true;
-  window.__kpCartLocked = true; try { localStorage.removeItem("kp_cart"); } catch (_) {}
+  window.__kpCartLocked = true; try { localStorage.removeItem("kp_cart"); localStorage.removeItem("kp_draft"); } catch (_) {}
   const submitBtn = e.target.querySelector('button[type="submit"]'); if (submitBtn) submitBtn.disabled = true;
   const payload = {
     type: "booking",
@@ -812,31 +812,42 @@ function onLanguageChanged() {
 }
 
 /* ---------- Sheet मधून टेस्ट/किंमती लाईव्ह आणणे (Excel मध्ये बदल केला की इथेही बदलतो) ---------- */
-function fetchLiveTests() {
+function applyTestRows(rows) {
+  const grouped = [];
+  const catIndex = {};
+  rows.forEach((r) => {
+    const canon = canonicalCategory(r.category, r.name);
+    if (!(canon.id in catIndex)) {
+      catIndex[canon.id] = grouped.length;
+      grouped.push({ id: canon.id, name: canon.label, tests: [] });
+    }
+    grouped[catIndex[canon.id]].tests.push({ name: r.name, mrp: Number(r.mrp) || 0, price: Number(r.price) || 0 });
+  });
+  TEST_CATEGORIES = grouped;
+  renderCategoryTabs();
+  try { renderPopularTests(); } catch (_) { /* अ‍ॅप सुरू होतानाच्या क्रमामुळे; शेवटी पुन्हा चालतं */ }
+}
+window.__kpApplyRows = applyTestRows;
+
+function fetchLiveTestsNetwork() {
   if (!CONFIG.appsScriptUrl || CONFIG.appsScriptUrl.startsWith("PASTE_")) return;
   fetch(`${CONFIG.appsScriptUrl}?action=tests`)
     .then((res) => res.json())
     .then((rows) => {
-      if (!Array.isArray(rows) || rows.length === 0) return; // Sheet सेटअप नसेल तर आधीची (built-in) यादीच वापरतो
-      const grouped = [];
-      const catIndex = {};
-      rows.forEach((r) => {
-        const canon = canonicalCategory(r.category, r.name);
-        if (!(canon.id in catIndex)) {
-          catIndex[canon.id] = grouped.length;
-          grouped.push({ id: canon.id, name: canon.label, tests: [] });
-        }
-        grouped[catIndex[canon.id]].tests.push({
-          name: r.name,
-          mrp: Number(r.mrp) || 0,
-          price: Number(r.price) || 0
-        });
-      });
-      TEST_CATEGORIES = grouped;
-      renderCategoryTabs();
-      renderPopularTests();
+      if (!Array.isArray(rows) || rows.length === 0) return;   // Sheet रिकामी असेल तर जुनी (built-in/cache) यादी चालते
+      applyTestRows(rows);
+      try { localStorage.setItem("kp_tests_cache", JSON.stringify({ t: Date.now(), rows })); } catch (_) {}
     })
-    .catch(() => {}); // इंटरनेट/लिंक प्रॉब्लेम असल्यास built-in यादी तशीच राहते
+    .catch(() => {});
+}
+
+/* पूर्वी मिळालेली टेस्ट-यादी (cache) लगेच वापरतो; नंतर नेटवर्कवरून ताजी आणतो — अ‍ॅप बंद-उघडं झालं तरी यादी तयार */
+function fetchLiveTests() {
+  try {
+    const c = JSON.parse(localStorage.getItem("kp_tests_cache") || "null");
+    if (c && Array.isArray(c.rows) && c.rows.length && window.__kpApplyRows) window.__kpApplyRows(c.rows);
+  } catch (_) {}
+  fetchLiveTestsNetwork();
 }
 
 /* ---------- Init ---------- */

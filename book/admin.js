@@ -456,6 +456,7 @@ document.getElementById("saveTestBtn").addEventListener("click", () => {
 });
 
 const _recentPosts = {};
+function profitBillsOnly() { return (ALL_DATA.bills || []).filter(b => !/^B2B-/.test(String(b.billNo || ""))); }   // व्हेंडर बिल्स प्रॉफिटमध्ये नाहीत
 function postAdminAction(extra, successMsg) {
   // तेच बटण पटापट दोनदा दाबल्यास शीटमध्ये दुसरी नोंद/अपडेट जाऊ नये
   const _key = JSON.stringify(extra);
@@ -600,7 +601,7 @@ document.querySelectorAll(".billing-subtabs .filter-chip").forEach(chip => chip.
 
 /* ---- Dashboard ---- */
 function renderBillingDashboard() {
-  const bills = ALL_DATA.bills || [];
+  const bills = profitBillsOnly();
   const today = todayStr();
   const todayBills = bills.filter(b => b.date === today);
   const sum = (arr, k) => arr.reduce((a, b) => a + (Number(b[k]) || 0), 0);
@@ -692,7 +693,7 @@ function generateBillNo() {
   const d = todayStr().replaceAll("-", "");
   const prefix = "BILL-" + d + "-";
   let max = 0;
-  (ALL_DATA.bills || []).forEach(b => {
+  profitBillsOnly().forEach(b => {
     const m = String(b.billNo || "").match(new RegExp("^" + prefix + "(\\d+)$"));
     if (m) max = Math.max(max, Number(m[1]));
   });
@@ -755,6 +756,7 @@ function renderBillsList(filterText) {
         <button type="button" class="mini-btn whatsapp share-wa" data-row="${b.rowNum}">💬 ${t("whatsapp_share")}</button>
         <button type="button" class="mini-btn email share-email" data-row="${b.rowNum}">✉️ ${t("email_share")}</button>
         <button type="button" class="mini-btn bill-btn print-bill" data-row="${b.rowNum}">🖨 ${t("ib_print_bill")}</button>
+        <button type="button" class="mini-btn bill-btn share-bill-pdf" data-row="${b.rowNum}">💬 ${t("ib_share_pdf_btn")}</button>
       </div>
     </div>`).join("");
   wrap.querySelectorAll(".edit-bill").forEach(el => el.addEventListener("click", () => {
@@ -769,6 +771,9 @@ function renderBillsList(filterText) {
     renderBillLines(); calcBillTotals();
     document.getElementById("billForm").hidden = false;
     document.getElementById("billForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  wrap.querySelectorAll(".share-bill-pdf").forEach(el => el.addEventListener("click", () => {
+    if (typeof shareBillPdf === "function") shareBillPdf(Number(el.dataset.row));
   }));
   wrap.querySelectorAll(".print-bill").forEach(el => el.addEventListener("click", () => {
     if (typeof openInvoiceFromBill === "function") openInvoiceFromBill(Number(el.dataset.row));
@@ -822,7 +827,7 @@ document.getElementById("profitFrom").addEventListener("change", renderProfitAna
 document.getElementById("profitTo").addEventListener("change", renderProfitAnalysis);
 
 function profitFilteredBills() {
-  const bills = ALL_DATA.bills || [];
+  const bills = profitBillsOnly();
   const today = todayStr(), ym = today.slice(0, 7);
   if (currentProfitTab === "today") return bills.filter(b => b.date === today);
   if (currentProfitTab === "month") return bills.filter(b => monthKey(b.date) === ym);

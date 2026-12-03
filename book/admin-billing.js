@@ -20,8 +20,8 @@
     ib_btn_bill: { en: "Generate Bill", mr: "बिल बनवा", hi: "बिल बनाएं" },
     ib_print_bill: { en: "Print Bill", mr: "बिल प्रिंट", hi: "बिल प्रिंट" },
     ib_title: { en: "Generate Bill", mr: "बिल बनवा", hi: "बिल बनाएं" },
-    ib_type_b2c: { en: "B2C · Patient bill", mr: "B2C · पेशंट बिल", hi: "B2C · मरीज़ बिल" },
-    ib_type_b2b: { en: "B2B · Client / partner", mr: "B2B · क्लायंट / पार्टनर", hi: "B2B · क्लाइंट / पार्टनर" },
+    ib_type_b2c: { en: "Customer Bill (B2C)", mr: "ग्राहक बिल (B2C)", hi: "ग्राहक बिल (B2C)" },
+    ib_type_b2b: { en: "Vendor Bill (B2B)", mr: "व्हेंडर बिल (B2B)", hi: "वेंडर बिल (B2B)" },
     ib_lang: { en: "Bill language", mr: "बिलची भाषा", hi: "बिल की भाषा" },
     ib_patient: { en: "Patient details", mr: "पेशंट तपशील", hi: "मरीज़ विवरण" },
     ib_name: { en: "Patient name *", mr: "पेशंटचे नाव *", hi: "मरीज़ का नाम *" },
@@ -31,8 +31,8 @@
     ib_addr: { en: "Address", mr: "पत्ता", hi: "पता" },
     ib_doc: { en: "Referred by (Doctor / Self)", mr: "रेफर करणारे (डॉक्टर / स्वतः)", hi: "रेफर (डॉक्टर / स्वयं)" },
     ib_sample_date: { en: "Sample collection date", mr: "सॅम्पल कलेक्शन तारीख", hi: "सैंपल कलेक्शन तारीख" },
-    ib_client: { en: "Billed to (client)", mr: "बिल कोणाला (क्लायंट)", hi: "बिल किसे (क्लाइंट)" },
-    ib_client_name: { en: "Client / organisation name *", mr: "क्लायंट / संस्थेचे नाव *", hi: "क्लाइंट / संस्था का नाम *" },
+    ib_client: { en: "Billed to (vendor)", mr: "बिल कोणाला (व्हेंडर)", hi: "बिल किसे (वेंडर)" },
+    ib_client_name: { en: "Vendor / organisation name *", mr: "व्हेंडर / संस्थेचे नाव *", hi: "वेंडर / संस्था का नाम *" },
     ib_client_addr: { en: "Client address", mr: "क्लायंटचा पत्ता", hi: "क्लाइंट का पता" },
     ib_client_gstin: { en: "Client GSTIN (if any)", mr: "क्लायंट GSTIN (असल्यास)", hi: "क्लाइंट GSTIN (यदि हो)" },
     ib_client_contact: { en: "Contact person / phone", mr: "संपर्क व्यक्ती / फोन", hi: "संपर्क व्यक्ति / फोन" },
@@ -56,7 +56,7 @@
     ib_lab_reg: { en: "Registration / licence no.", mr: "नोंदणी / परवाना क्र.", hi: "पंजीकरण / लाइसेंस नं." },
     ib_lab_sign: { en: "Signatory (name / designation)", mr: "सही करणारे (नाव / पद)", hi: "हस्ताक्षरकर्ता (नाम / पद)" },
     ib_save_list: { en: "Also save to Bills list (profit tracking)", mr: "बिल्स यादीतही सेव्ह करा (प्रॉफिट ट्रॅकिंग)", hi: "बिल्स सूची में भी सेव करें (प्रॉफिट ट्रैकिंग)" },
-    ib_b2b_nosave: { en: "B2B invoices are for printing only — not added to profit stats.", mr: "B2B इनव्हॉइस फक्त प्रिंटसाठी — प्रॉफिट आकडेवारीत जोडले जात नाहीत.", hi: "B2B इनवॉइस केवल प्रिंट के लिए — प्रॉफिट आँकड़ों में नहीं जुड़ते।" },
+    ib_b2b_nosave: { en: "Vendor bills show in the Bills list but are not counted in profit.", mr: "व्हेंडर बिल्स यादीत दिसतात, पण प्रॉफिटमध्ये मोजली जात नाहीत.", hi: "वेंडर बिल सूची में दिखते हैं, पर प्रॉफिट में नहीं गिने जाते।" },
     ib_preview: { en: "Preview & Print", mr: "प्रीव्ह्यू व प्रिंट", hi: "प्रीव्यू व प्रिंट" },
     ib_back_edit: { en: "← Edit", mr: "← एडिट", hi: "← एडिट" },
     ib_print: { en: "🖨 Print", mr: "🖨 प्रिंट", hi: "🖨 प्रिंट" },
@@ -70,9 +70,20 @@
     ib_pref_sample: { en: "Preferred sample date (optional)", mr: "पसंतीची सॅम्पल तारीख (ऐच्छिक)", hi: "पसंदीदा सैंपल तारीख (वैकल्पिक)" },
     ib_quote_preview: { en: "Preview & Share", mr: "प्रीव्ह्यू व शेअर", hi: "प्रीव्यू व शेयर" },
     ib_email_btn: { en: "✉️ Email", mr: "✉️ ईमेल", hi: "✉️ ईमेल" },
+    ib_nb_title: { en: "New Bill", mr: "नवे बिल", hi: "नया बिल" },
+    ib_nb_c: { en: "Customer Bill (B2C)", mr: "ग्राहक बिल (B2C)", hi: "ग्राहक बिल (B2C)" },
+    ib_nb_c_sub: { en: "Patient pays — B2C rates + collection charge", mr: "पेशंटला — B2C दर + कलेक्शन चार्ज", hi: "मरीज़ के लिए — B2C दर + कलेक्शन चार्ज" },
+    ib_nb_v: { en: "Vendor Bill (B2B)", mr: "व्हेंडर बिल (B2B)", hi: "वेंडर बिल (B2B)" },
+    ib_nb_v_sub: { en: "Vendor / partner / clinic — B2B rates", mr: "व्हेंडर / पार्टनर / क्लिनिक — B2B दर", hi: "वेंडर / पार्टनर / क्लिनिक — B2B दर" },
+    ib_nb_adv: { en: "Advanced profit entry form (old)", mr: "प्रॉफिट एंट्री फॉर्म (जुना)", hi: "प्रॉफिट एंट्री फॉर्म (पुराना)" },
+    ib_pdf_downloaded: { en: "PDF downloaded — attach it in the WhatsApp chat.", mr: "PDF डाउनलोड झाला — WhatsApp चॅटमध्ये जोडा.", hi: "PDF डाउनलोड हुआ — WhatsApp चैट में जोड़ें।" },
+    ib_share_pdf_btn: { en: "PDF", mr: "PDF", hi: "PDF" },
+    ib_resume_msg: { en: "An unfinished bill/quotation was found.", mr: "अपूर्ण बिल/कोटेशन सापडलं.", hi: "अधूरा बिल/कोटेशन मिला।" },
+    ib_resume: { en: "Resume", mr: "सुरू ठेवा", hi: "जारी रखें" },
+    ib_discard: { en: "Discard", mr: "काढून टाका", hi: "हटाएं" },
     ib_pdf: { en: "⬇ PDF", mr: "⬇ PDF", hi: "⬇ PDF" },
-    ib_share: { en: "📤 Share", mr: "📤 शेअर", hi: "📤 शेयर" },
-    ib_wa: { en: "💬 WhatsApp", mr: "💬 WhatsApp", hi: "💬 WhatsApp" },
+    ib_share: { en: "💬 WhatsApp (PDF)", mr: "💬 WhatsApp (PDF)", hi: "💬 WhatsApp (PDF)" },
+    ib_wa: { en: "💬 Text", mr: "💬 मजकूर", hi: "💬 टेक्स्ट" },
     ib_sub: { en: "Sub-total", mr: "उप-एकूण", hi: "उप-कुल" },
     ib_coll_line: { en: "Collection charge", mr: "कलेक्शन चार्ज", hi: "कलेक्शन चार्ज" },
     ib_net: { en: "Net payable", mr: "एकूण देय", hi: "कुल देय" },
@@ -221,7 +232,7 @@
     showModal();
   }
 
-  function openInvoiceFromBill(rowNum) {
+  function openInvoiceFromBill(rowNum, opts) {
     const bill = (ALL_DATA.bills || []).find((x) => x.rowNum === Number(rowNum));
     if (!bill) return;
     const type = /^B2B-/.test(String(bill.billNo)) ? "B2B" : "B2C";
@@ -230,6 +241,7 @@
     inv.billNo = bill.billNo;
     inv.date = String(bill.date || todayStr()).slice(0, 10);
     inv.patient.name = bill.patient || "";
+    if (type === "B2B") { inv.client.name = bill.patient || ""; inv.patient.name = ""; }
     // त्याच नावाचं ताजं बुकिंग असल्यास त्यातून तपशील भरा
     const bk = (ALL_DATA.bookings || []).find((x) => String(x.fullName).trim().toLowerCase() === String(bill.patient).trim().toLowerCase());
     if (bk) {
@@ -242,6 +254,7 @@
       inv.lines.push({ name: x.name, mrp: num(x.mrp), b2c: num(x.b2c), b2b: m ? (num(m.b2b) || num(m.price)) : num(x.b2b), costB2b: num(x.b2b), noB2b: m ? !num(m.b2b) : false, rate: num(x.b2c), custom: !m });
     });
     inv.collAuto = false; inv.collection = coll;
+    if (opts && opts.directShare) { sharePdf(); return; }   // बिल कार्डवरून थेट PDF → WhatsApp
     showModal();
   }
   window.openInvoiceFromBooking = openInvoiceFromBooking;
@@ -273,7 +286,7 @@
     body.addEventListener("touchstart", (e) => { if (e.target.closest("#ibSuggest")) { const s = document.getElementById("ibSearch"); if (s) s.blur = s.blur; } }, { passive: true });
     return m;
   }
-  function closeModal() { const m = document.getElementById("invModal"); if (m) m.hidden = true; }
+  function closeModal() { const m = document.getElementById("invModal"); if (m) m.hidden = true; clearDraft(); }
 
   function fld(label, path, val, opts = {}) {
     if (opts.area) return `<label class="ib-field"><span>${label}</span><textarea data-f="${path}" rows="2">${esc(val)}</textarea></label>`;
@@ -337,7 +350,7 @@
         ${fld(t("ib_lab_sign"), "lab.sign", inv.lab.sign)}
       </details>
 
-      ${isQ ? "" : isB2B ? `<label class="ib-check"><input type="checkbox" id="ibSaveClient" ${inv.saveClient ? "checked" : ""}/> <span>${t("ib_save_client")}</span></label><p class="ib-hint">${t("ib_b2b_nosave")}</p>` : `<label class="ib-check"><input type="checkbox" id="ibSave" ${inv.save && !inv.savedOnce ? "checked" : ""} ${inv.savedOnce ? "disabled" : ""}/> <span>${t("ib_save_list")}</span></label>`}
+      ${isQ ? "" : isB2B ? `<label class="ib-check"><input type="checkbox" id="ibSave" ${inv.save && !inv.savedOnce ? "checked" : ""} ${inv.savedOnce ? "disabled" : ""}/> <span>${t("ib_save_list")}</span></label><label class="ib-check"><input type="checkbox" id="ibSaveClient" ${inv.saveClient ? "checked" : ""}/> <span>${t("ib_save_client")}</span></label><p class="ib-hint">${t("ib_b2b_nosave")}</p>` : `<label class="ib-check"><input type="checkbox" id="ibSave" ${inv.save && !inv.savedOnce ? "checked" : ""} ${inv.savedOnce ? "disabled" : ""}/> <span>${t("ib_save_list")}</span></label>`}
       <button type="button" class="btn btn-block" id="ibPreview" style="background:var(--navy);color:#fff;margin-top:6px">${isQ ? t("ib_quote_preview") : t("ib_preview")}</button>`;
     renderLines();
   }
@@ -360,6 +373,7 @@
   }
 
   function renderTotals() {
+    saveDraft();
     const box = document.getElementById("ibTotals");
     if (!box) return;
     const c = calc();
@@ -384,7 +398,7 @@
     if (el.id === "ibClientPick") { fillClient(el.value); return; }
     if (el.id === "ibSaveClient") { inv.saveClient = el.checked; return; }
     if (el.dataset.f) {
-      setPath(el.dataset.f, el.value);
+      setPath(el.dataset.f, el.value); saveDraft();
       // क्लायंटचं नाव सेव्ह केलेल्या नावाशी जुळलं तर बाकी तपशील आपोआप भरा
       if (el.dataset.f === "client.name" && e.type === "change") fillClient(el.value, true);
       return;
@@ -478,11 +492,11 @@
     const tests = inv.lines.map((l) => ({ name: l.name, mrp: num(l.mrp) || num(l.rate), b2c: num(l.rate), b2b: num(l.costB2b), collection: 0, report: 0 }));
     if (c.coll > 0) tests.push({ name: CHARGE_LINE_NAME, mrp: c.coll, b2c: c.coll, b2b: 0, collection: 0, report: 0 });
     const mrp = tests.reduce((a, x) => a + x.mrp, 0), b2c = tests.reduce((a, x) => a + x.b2c, 0), b2b = tests.reduce((a, x) => a + x.b2b, 0);
-    const payload = { billNo: inv.billNo, date: inv.date, patient: inv.patient.name.trim(), tests, mrp, b2c, b2b, collection: 0, report: 0, discount: mrp - b2c, profit: b2c - b2b };
+    const payload = { billNo: inv.billNo, date: inv.date, patient: (inv.type === "B2B" ? inv.client.name.trim() : inv.patient.name.trim()), tests, mrp, b2c, b2b, collection: 0, report: 0, discount: mrp - b2c, profit: b2c - b2b };
     // त्याच पेशंटचं त्याच दिवसाचं तेच बिल आधीच असेल तर नवी नोंद न करता तीच अपडेट करा (शीटमध्ये डुप्लिकेट नको)
     const key = (x) => String(x.patient).trim().toLowerCase() + "|" + String(x.date).slice(0, 10);
     const names = (arr) => (arr || []).map((x) => norm(x.name)).filter((n) => n !== norm(CHARGE_LINE_NAME)).sort().join("|");
-    const existing = (ALL_DATA.bills || []).find((x) => key(x) === key(payload) && names(x.tests) === names(tests) && /^B2C-/.test(String(x.billNo)));
+    const existing = (ALL_DATA.bills || []).find((x) => key(x) === key(payload) && names(x.tests) === names(tests) && new RegExp("^" + inv.type + "-").test(String(x.billNo)));
     if (existing) {
       payload.billNo = existing.billNo; inv.billNo = existing.billNo;
       if (existing.rowNum >= 2) postAdminAction({ action: "updateBill", rowNum: existing.rowNum, ...payload }, t("ib_saved"));
@@ -536,14 +550,15 @@
   window.openQuotation = openQuotation;
 
   function doPreview() {
-    if (!inv.patient.name.trim()) { showToast(t("ib_err_name")); return; }
+    if (inv.type !== "B2B" && !inv.patient.name.trim()) { showToast(t("ib_err_name")); return; }
     if (inv.type === "B2B" && !inv.client.name.trim()) { showToast(t("ib_err_client")); return; }
     if (inv.lines.length === 0) { showToast(t("ib_err_lines")); return; }
     inv.date = toISO(inv.date) || todayStr();
     if (inv.type === "QUOTE") inv.validTill = toISO(inv.validTill) || addDays(inv.date, 7);
     saveProfile({ gstin: inv.lab.gstin, reg: inv.lab.reg, sign: inv.lab.sign });
     syncToSheet();
-    if (inv.type === "B2C" && inv.save && !inv.savedOnce) { saveToBills(); inv.savedOnce = true; }
+    if ((inv.type === "B2C" || inv.type === "B2B") && inv.save && !inv.savedOnce) { saveToBills(); inv.savedOnce = true; }
+    clearDraft();
     showInvoice();
   }
 
@@ -617,7 +632,10 @@
     const file = new File([blob], pdfName(), { type: "application/pdf" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: pdfName(), text: `${LAB.name} — ${inv.billNo}` }); } catch (_) {}
-    } else { shareWhatsApp(); }
+      return;
+    }
+    // फोन/ब्राउझर फाईल-शेअरला सपोर्ट करत नसेल: PDF डाउनलोड + WhatsApp चॅट उघडा (तिथे PDF जोडा)
+    await downloadPdf(); showToast(t("ib_pdf_downloaded")); shareWhatsApp();
   }
 
   function shareWhatsApp() {
@@ -641,4 +659,64 @@
     btn.addEventListener("click", openQuotation);
     sec.insertBefore(btn, sec.firstChild);
   });
+
+  /* ---------- अपूर्ण बिल/कोटेशन (अ‍ॅप बाहेर पडल्यावरही टिकतं) ---------- */
+  const DRAFT_KEY = "kp_admin_inv_draft";
+  function saveDraft() { try { if (inv) localStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), inv })); } catch (_) {} }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (_) {} const bar = document.getElementById("invResumeBar"); if (bar) bar.remove(); }
+  function showResumeBar() {
+    let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (_) {}
+    if (!d || !d.inv || Date.now() - d.t > 12 * 3600 * 1000 || document.getElementById("invResumeBar")) return;
+    const bar = document.createElement("div"); bar.id = "invResumeBar";
+    bar.innerHTML = `<span>⏳ ${t("ib_resume_msg")}<br><small>${esc((d.inv.type || "") + " · " + (d.inv.billNo || ""))}</small></span><button type="button" id="invResumeGo">${t("ib_resume")}</button><button type="button" id="invResumeNo">${t("ib_discard")}</button>`;
+    document.body.appendChild(bar);
+    bar.querySelector("#invResumeGo").addEventListener("click", () => { bar.remove(); inv = d.inv; showModal(); });
+    bar.querySelector("#invResumeNo").addEventListener("click", clearDraft);
+  }
+  setTimeout(showResumeBar, 700);
+
+  /* ---------- "+ New Bill": ग्राहक बिल (B2C) / व्हेंडर बिल (B2B) ---------- */
+  function openNewBill(type) {
+    inv = baseInv(type);
+    inv.billNo = nextBillNo(type);
+    inv.save = true; inv.savedOnce = false; inv.collection = 0;
+    showModal();
+    saveDraft();
+  }
+  window.openNewBill = openNewBill;
+  function ensureChooser() {
+    let c = document.getElementById("ibChooser");
+    if (c) return c;
+    c = document.createElement("div");
+    c.id = "ibChooser"; c.className = "inv-modal"; c.hidden = true;
+    c.innerHTML = `<div class="inv-modal-sheet" style="max-height:none"><div class="inv-modal-head"><strong id="ibChTitle"></strong><button type="button" id="ibChClose" aria-label="Close">✕</button></div>
+      <div class="inv-modal-body">
+        <button type="button" class="ib-choice" data-ch="B2C"><b id="ibChC"></b><small id="ibChCs"></small></button>
+        <button type="button" class="ib-choice" data-ch="B2B"><b id="ibChV"></b><small id="ibChVs"></small></button>
+        <button type="button" class="link-btn" data-ch="ADV" id="ibChA" style="margin:6px auto 12px"></button>
+      </div></div>`;
+    document.body.appendChild(c);
+    c.addEventListener("click", (e) => {
+      if (e.target === c || e.target.id === "ibChClose") { c.hidden = true; return; }
+      const ch = e.target.closest("[data-ch]"); if (!ch) return;
+      c.hidden = true;
+      if (ch.dataset.ch === "ADV") { const f = document.getElementById("billForm"); if (f) { if (typeof resetBillForm === "function") resetBillForm(); f.hidden = false; f.scrollIntoView({ behavior: "smooth" }); } return; }
+      openNewBill(ch.dataset.ch);
+    });
+    return c;
+  }
+  function openChooser() {
+    const c = ensureChooser();
+    c.querySelector("#ibChTitle").textContent = "🧾 " + t("ib_nb_title");
+    c.querySelector("#ibChC").textContent = "🧑 " + t("ib_nb_c"); c.querySelector("#ibChCs").textContent = t("ib_nb_c_sub");
+    c.querySelector("#ibChV").textContent = "🏢 " + t("ib_nb_v"); c.querySelector("#ibChVs").textContent = t("ib_nb_v_sub");
+    c.querySelector("#ibChA").textContent = t("ib_nb_adv");
+    c.hidden = false;
+  }
+  (function wireNewBillBtn() {
+    const old = document.getElementById("showAddBillBtn"); if (!old) return;
+    const nb = old.cloneNode(true); old.parentNode.replaceChild(nb, old);   // जुना हँडलर काढून नवा लावतो
+    nb.addEventListener("click", openChooser);
+  })();
+  window.shareBillPdf = (rowNum) => openInvoiceFromBill(rowNum, { directShare: true });
 })();
